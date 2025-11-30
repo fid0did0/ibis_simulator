@@ -1,0 +1,20 @@
+
+.include "HCT1G08_OUTN_50_74HCT1G08_GW.sub"
+
+xdrv tx HCT1G08_OUTN_50 stimulus=0 edge=1 delay=1n
+
+T1 tl_in 0 rx 0 Z0=50 TD=500ps
+
+RS tx tl_in 33
+RT rx 0 50k
+
+.control
+    run
+    tran 1p 20n
+    plot v(rx)
+    * plot v(xdrv.vdie)
+    * plot v(xdrv.Ku) v(xdrv.Kd) 
+    * quit
+.endc
+
+.end
